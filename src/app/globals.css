@@ -1,26 +1,39 @@
 @import "tailwindcss";
 
+/* 通常モード */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background:   #eee;
+  --surface:      #fff;
+  --accent:       #0b8;
+  --accent-hover: #0fa;
+  --text:         #555;
+  --text-soft:    #999;
+  --text-accent:  #fff;
+  --border:       #ccc;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
+/* ダークモード */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background:   #111;
+    --surface:      #222;
+    --accent:       #3fc;
+    --accent-hover: #6df;
+    --text:         #ddd;
+    --text-soft:    #999;
+    --text-accent:  #111;
+    --border:       #444;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Tailwind CSS カラー定義 */
+@theme inline {
+  --color-background:   var(--background);   /* サイト全体の背景色 */
+  --color-surface:      var(--surface);      /* カードや記事領域の背景色 */
+  --color-accent:       var(--accent);       /* ボタンやリンクなどの強調色 */
+  --color-accent-hover: var(--accent-hover); /* ボタンやリンクのホバー時の強調色 */
+  --color-text:         var(--text);         /* 見出しや本文の文字色 */
+  --color-text-soft:    var(--text-soft);    /* 投稿日や補足説明などの文字色 */
+  --color-text-accent:  var(--text-accent);  /* 強調時の文字色 */
+  --color-border:       var(--border);       /* 枠線や区切り線の色 */
 }
