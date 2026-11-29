@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
+import { Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
 
 export const metadata: Metadata = {
   title: "TechLogApp",
@@ -11,13 +17,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ja">
-      <body className="min-h-screen flex flex-col bg-background text-text antialiased">
+      <body className={`${geistMono.variable} bg-background font-mono min-h-screen flex flex-col`}>
         <Header />
-        <main className="flex-1">
-          {children}
-        </main>
+        {children}
         <Footer />
       </body>
     </html>
   );
 }
+

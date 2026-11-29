@@ -2,38 +2,99 @@
 
 /* 通常モード */
 :root {
-  --background:   #eee;
-  --surface:      #fff;
-  --accent:       #0b8;
-  --accent-hover: #0fa;
-  --text:         #555;
-  --text-soft:    #999;
-  --text-accent:  #fff;
-  --border:       #ccc;
+  --primary:       #182334;
+  --secondary:     #eaf1fb;
+  --background:    #f6f8fa;
+  --surface:       #ffffff;
+
+  --accent:        #059669;
+  --accent-hover:  #047857;
+  --accent-light:  #4ade80;
+
+  --text:          #182334;
+  --text-soft:     #64748b;
+  --text-primary:  #f1f5f9;
+  --text-accent:   #ffffff;
+
+  --border:        #d8e0e9;
 }
 
 /* ダークモード */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background:   #111;
-    --surface:      #222;
-    --accent:       #3fc;
-    --accent-hover: #6df;
-    --text:         #ddd;
-    --text-soft:    #999;
-    --text-accent:  #111;
-    --border:       #444;
+    --primary:       #111827;
+    --secondary:     #162235;
+    --background:    #0f172a;
+    --surface:       #1e293b;
+
+    --accent:        #34d399;
+    --accent-hover:  #6ee7b7;
+    --accent-light:  #4ade80;
+
+    --text:          #e2e8f0;
+    --text-soft:     #94a3b8;
+    --text-primary:  #f1f5f9;
+    --text-accent:   #0f172a;
+
+    --border:        #334155;
   }
 }
 
 /* Tailwind CSS カラー定義 */
 @theme inline {
-  --color-background:   var(--background);   /* サイト全体の背景色 */
-  --color-surface:      var(--surface);      /* カードや記事領域の背景色 */
-  --color-accent:       var(--accent);       /* ボタンやリンクなどの強調色 */
-  --color-accent-hover: var(--accent-hover); /* ボタンやリンクのホバー時の強調色 */
-  --color-text:         var(--text);         /* 見出しや本文の文字色 */
-  --color-text-soft:    var(--text-soft);    /* 投稿日や補足説明などの文字色 */
-  --color-text-accent:  var(--text-accent);  /* 強調時の文字色 */
-  --color-border:       var(--border);       /* 枠線や区切り線の色 */
+  --color-primary:       var(--primary);
+  --color-secondary:     var(--secondary);
+  --color-background:    var(--background);
+  --color-surface:       var(--surface);
+
+  --color-accent:        var(--accent);
+  --color-accent-hover:  var(--accent-hover);
+  --color-accent-light:  var(--accent-light);
+
+  --color-text:          var(--text);
+  --color-text-soft:     var(--text-soft);
+  --color-text-primary:  var(--text-primary);
+  --color-text-accent:   var(--text-accent);
+
+  --color-border:        var(--border);
+
+  --font-mono: var(--font-geist-mono), monospace;
+}
+
+body {
+  @apply bg-background text-text;
+}
+
+@layer base {
+  h1 {
+    @apply text-4xl font-bold;
+  }
+
+  h2 {
+    @apply text-2xl font-bold;
+  }
+
+  h3 {
+    @apply text-xl font-semibold;
+  }
+
+  h4 {
+    @apply text-lg font-semibold;
+  }
+
+  h5 {
+    @apply text-base font-semibold;
+  }
+
+  h6 {
+    @apply text-sm font-semibold;
+  }
+
+  p {
+    @apply text-base leading-relaxed;
+  }
+
+  small {
+    @apply text-sm text-text-soft;
+  }
 }
