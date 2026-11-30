@@ -1,0 +1,167 @@
+@layer components {
+  .cms-content {
+    @apply text-base leading-relaxed wrap-break-word;
+
+    /* 見出し */
+    :is(h1, h2, h3, h4, h5, h6) {
+      @apply mt-8 mb-4 font-bold leading-snug scroll-mt-24;
+    }
+
+    h1 {
+      @apply text-3xl pb-2 border-b-2 border-accent text-accent;
+    }
+
+    h2 {
+      @apply text-2xl pl-3 border-l-4 border-accent;
+    }
+
+    h3 {
+      @apply text-xl pb-2 border-b border-border;
+    }
+
+    h4 {
+      @apply text-lg;
+    }
+
+    h5 {
+      @apply text-base;
+    }
+
+    h6 {
+      @apply text-sm text-text-soft;
+    }
+
+    /* 段落 */
+    p {
+      @apply my-4;
+    }
+
+    /* リスト */
+    :is(ul, ol) {
+      @apply my-4 pl-6 space-y-2;
+    }
+
+    ul {
+      @apply list-disc;
+    }
+
+    ol {
+      @apply list-decimal;
+    }
+
+    li::marker {
+      @apply text-accent;
+    }
+
+    li p {
+      @apply my-0;
+    }
+
+    /* テーブル */
+    table {
+      @apply w-full my-4 border-collapse text-sm;
+
+      :is(th, td) {
+        @apply border border-border px-4 py-2;
+
+        p {
+          @apply m-0;
+        }
+      }
+
+      th {
+        @apply bg-primary text-text-primary font-bold;
+      }
+
+      tr:nth-child(even) {
+        @apply bg-background;
+      }
+    }
+
+    /* 引用 */
+    blockquote {
+      @apply my-4 p-4 bg-secondary text-text-soft
+             border-l-4 border-accent rounded-r-lg;
+
+      p {
+        @apply my-0;
+      }
+    }
+
+    /* コードブロック */
+    div[data-filename] {
+      @apply my-4 rounded-lg overflow-hidden
+             bg-primary text-text-primary;
+
+      &::before {
+        content: attr(data-filename);
+        @apply block px-4 py-2 text-sm font-mono
+               bg-white/10 border-b border-white/10;
+      }
+
+      &[data-filename=""]::before {
+        @apply hidden;
+      }
+
+      pre {
+        @apply m-0;
+      }
+    }
+
+    pre {
+      @apply my-4 p-4 overflow-x-auto
+             bg-primary text-text-primary
+             text-sm font-mono leading-relaxed;
+    }
+
+    /* インラインコード */
+    :not(pre) > code {
+      @apply px-2 py-0.5 rounded
+             bg-secondary text-accent text-sm font-mono;
+    }
+
+    /* リンク */
+    a {
+      @apply text-accent underline underline-offset-2
+             hover:text-accent-hover;
+    }
+
+    /* 外部サイト埋め込み */
+    .iframely-embed {
+      @apply my-4 w-full overflow-hidden
+             rounded-lg border border-border bg-surface;
+
+      iframe {
+        @apply w-full border-0;
+      }
+    }
+
+    /* 画像 */
+    img {
+      @apply max-w-full h-auto rounded-lg mx-auto;
+    }
+
+    /* 画像埋め込み */
+    figure {
+      @apply my-4;
+
+      figcaption {
+        @apply mt-2 text-sm text-text-soft text-center;
+      }
+    }
+
+    /* 水平線 */
+    hr {
+      @apply my-8 border-border;
+    }
+
+    /* 先頭・末尾の余白 */
+    > :first-child {
+      @apply mt-0;
+    }
+
+    > :last-child {
+      @apply mb-0;
+    }
+  }
+}

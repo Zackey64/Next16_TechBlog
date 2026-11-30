@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "../styles/cms.css";
 
 /* 通常モード */
 :root {
@@ -98,3 +99,5 @@ body {
     @apply text-sm text-text-soft;
   }
 }
+
+

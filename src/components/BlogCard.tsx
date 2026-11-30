@@ -9,7 +9,6 @@ const styleVariants = tv({
   slots: {
     base: "flex overflow-hidden",
     image: "bg-secondary shrink-0",
-    body: "flex flex-col flex-1 min-w-0 gap-1 p-4",
   },
 
   variants: {
@@ -36,7 +35,10 @@ type BlogCardProps = VariantProps<typeof styleVariants> & {
 };
 
 // [3] コンポーネント
-export function BlogCard({ blog, direction }: BlogCardProps) {
+export function BlogCard({
+  blog,
+  direction,
+}: BlogCardProps) {
   const styles = styleVariants({ direction });
 
   return (
@@ -48,22 +50,26 @@ export function BlogCard({ blog, direction }: BlogCardProps) {
           <BaseImage
             src={blog.image?.url ?? "/images/no-image.png"}
             alt={blog.title}
-            shape="video"
+            shape="movie"
           />
         </div>
+        {/* カテゴリ */}
+        {blog.category && (
+          <div className="absolute m-1 px-2 bg-secondary border border-border rounded-lg">
+            <p className="text-text-soft text-xs font-bold">
+              {blog.category.name}
+            </p>
+          </div>
+        )}
 
-{/* テキスト領域 */}
-<div className={styles.body()}>
+        {/* テキスト領域 */}
+        <div className="flex flex-col flex-1 min-w-0 gap-1 px-4 py-2">
 
-  {/* カテゴリ */}
-  <small className="text-accent font-bold">
-    {blog.category?.name}
-  </small>
 
   {/* タイトル */}
-  <h3 className="line-clamp-2">
+  <h4 className="line-clamp-1">
     {blog.title}
-  </h3>
+  </h4>
 
   {/* 説明文 */}
   <p className="text-sm text-text-soft line-clamp-2">
@@ -87,7 +93,7 @@ export function BlogCard({ blog, direction }: BlogCardProps) {
     {blog.publishedAt?.slice(0, 10)}
   </small>
 
-</div>
+        </div>
 
       </BaseFrame>
     </Link>

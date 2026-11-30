@@ -14,6 +14,7 @@ const styleVariants = tv({
       square: { base: "aspect-square" },
       circle: { base: "aspect-square rounded-full" },
       photo:  { base: "aspect-[4/3]" },
+      movie:  { base: "aspect-[21/9]" },
     },
     fit: {
       cover:   { img: "object-cover" },
@@ -42,6 +43,7 @@ type BaseImageProps =
     src: string;
     alt?: string;
     sizes?: string;
+    loading?: "lazy" | "eager";
   };
 
 // [3]=コンポーネント
@@ -49,9 +51,8 @@ export function BaseImage({
   src,
   alt = "",
   sizes = "100vw",
-  shape,
-  fit,
-  filter,
+  loading = "lazy",
+  shape, fit, filter,
   className,
   ...props
 }: BaseImageProps) {
@@ -64,6 +65,7 @@ export function BaseImage({
         alt={alt}
         fill
         sizes={sizes}
+        loading={loading}
         className={styles.img()}
       />
     </div>
